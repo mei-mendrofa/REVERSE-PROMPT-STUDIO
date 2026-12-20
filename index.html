@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Prompt Generator - Ide Mei Mendrofa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(192, 132, 252, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(244, 114, 182, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.08), 0 0 1px 1px rgba(15, 23, 42, 0.04);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.8);
+            transition: all 0.2s ease;
+        }
+        .glass-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            outline: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full sticky top-0 z-50 glass-card border-b border-slate-200/60 border-x-0 border-t-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <!-- Pojok Kiri Atas: REVERSE PROMPT STUDIO (Lebih Besar) & Ide Mei Mendrofa -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent leading-tight">
+                        REVERSE PROMPT STUDIO
+                    </span>
+                    <span class="text-xs font-semibold tracking-wide text-slate-500 mt-0.5">
+                        Ide Mei Mendrofa
+                    </span>
+                </div>
+            </div>
+
+            <!-- Badge / Info Kanan -->
+            <div class="flex items-center gap-2">
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/80 border border-slate-200/80 text-slate-600 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Powered by Gemini AI
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <!-- Hero Section -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">
+                Ubah Ide & Gambar Menjadi Prompt Sempurna
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Ekstrak prompt detail dari gambar yang ada atau kembangkan deskripsi singkat menjadi prompt AI siap pakai untuk Midjourney, Flux, DALL-E, dan Stable Diffusion.
+            </p>
+        </div>
+
+        <!-- Mode Selector Tabs -->
+        <div class="flex justify-center mb-8">
+            <div class="inline-flex p-1.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-lg shadow-slate-200/50 backdrop-blur-md">
+                <button id="tab-image" onclick="switchTab('image')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-500/25">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                    <span>Reverse dari Gambar</span>
+                </button>
+                <button id="tab-text" onclick="switchTab('text')" class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-500 hover:text-slate-900">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    <span>Deskripsi Singkat ke Lengkap</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Panel: Input & Settings -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="glass-card rounded-3xl p-5 sm:p-6">
+                    
+                    <!-- PANEL 1: Image Reverse Input -->
+                    <div id="panel-image" class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label class="text-sm font-semibold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-500"></i>
+                                Upload Gambar
+                            </label>
+                            <button id="btn-clear-img" onclick="clearImage()" class="hidden text-xs font-medium text-rose-500 hover:text-rose-600 transition-colors flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+                            </button>
+                        </div>
+
+                        <!-- Drag & Drop Area -->
+                        <div id="drop-zone" onclick="document.getElementById('image-input').click()" class="relative group cursor-pointer border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-2xl p-6 transition-all duration-200 bg-slate-50/70 hover:bg-indigo-50/60 text-center overflow-hidden min-h-[220px] flex flex-col items-center justify-center">
+                            <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            
+                            <!-- Placeholder State -->
+                            <div id="upload-placeholder" class="flex flex-col items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 group-hover:bg-indigo-500/10 flex items-center justify-center transition-colors">
+                                    <i data-lucide="image-plus" class="w-6 h-6 text-slate-400 group-hover:text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-700">Klik atau seret gambar ke sini</p>
+                                    <p class="text-xs text-slate-500 mt-1">Mendukung PNG, JPG, WEBP</p>
+                                </div>
+                            </div>
+
+                            <!-- Preview Image -->
+                            <img id="image-preview" src="" alt="Preview" class="hidden max-h-[260px] w-auto rounded-xl object-contain shadow-md">
+                        </div>
+
+                        <!-- Optional Context Note -->
+                        <div>
+                            <label for="image-context" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                                Catatan tambahan (Opsional)
+                            </label>
+                            <input type="text" id="image-context" placeholder="Contoh: fokus pada pencahayaan atau gaya lukisannya..." class="w-full glass-input rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- PANEL 2: Short Description to Full Prompt Input -->
+                    <div id="panel-text" class="hidden space-y-4">
+                        <label for="short-desc" class="text-sm font-semibold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="w-4 h-4 text-purple-500"></i>
+                            Deskripsi Singkat
+                        </label>
+                        <textarea id="short-desc" rows="5" placeholder="Tulis ide singkat Anda di sini... Contoh: Kucing oren pakai baju astronot minum kopi di bulan, suasana santai." class="w-full glass-input rounded-2xl p-4 text-sm text-slate-800 placeholder-slate-400 resize-none leading-relaxed"></textarea>
+                        
+                        <!-- Quick Inspiration Chips -->
+                        <div>
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">Contoh Cepat:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setExample('Wanita berhijab di kedai kopi estetik saat hujan, foto realistis')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 transition-colors shadow-sm">
+                                    Kopi & Hujan
+                                </button>
+                                <button onclick="setExample('Kota futuristik dengan mobil terbang di malam hari, neon cyberpunk')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 transition-colors shadow-sm">
+                                    Kota Cyberpunk
+                                </button>
+                                <button onclick="setExample('Rumah kayu minimalis di tengah hutan pinus berkabut pagi hari')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 transition-colors shadow-sm">
+                                    Kabin Hutan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shared Settings -->
+                    <div class="mt-6 pt-6 border-t border-slate-200/70 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Target AI Model -->
+                            <div>
+                                <label for="target-model" class="block text-xs font-semibold text-slate-600 mb-1.5">Target Model AI</label>
+                                <select id="target-model" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm text-slate-800 bg-white">
+                                    <option value="Midjourney v6">Midjourney v6</option>
+                                    <option value="Flux / Stable Diffusion">Flux / Stable Diffusion</option>
+                                    <option value="DALL-E 3">DALL-E 3</option>
+                                    <option value="Universal (General)">Universal (General)</option>
+                                </select>
+                            </div>
+
+                            <!-- Style Preset -->
+                            <div>
+                                <label for="style-preset" class="block text-xs font-semibold text-slate-600 mb-1.5">Gaya / Nuansa</label>
+                                <select id="style-preset" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm text-slate-800 bg-white">
+                                    <option value="Sesuai Aslinya / Otomatis">Otomatis</option>
+                                    <option value="Photorealistic & Cinematic">Photorealistic</option>
+                                    <option value="3D Render / Pixar Style">3D Render</option>
+                                    <option value="Anime / Manga Aesthetic">Anime Style</option>
+                                    <option value="Digital Illustration">Digital Art</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="btn-generate" onclick="generatePrompt()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-[length:200%_auto] hover:bg-right transition-all duration-500 font-display font-bold text-white shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <span id="btn-generate-text">Generate Prompt Lengkap</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Output -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="glass-card rounded-3xl p-5 sm:p-6 min-h-[420px] flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-4 border-b border-slate-200/70">
+                        <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2 text-slate-800">
+                            <i data-lucide="terminal" class="w-5 h-5 text-emerald-500"></i>
+                            Hasil Prompt
+                        </h2>
+                        <span id="status-badge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200">
+                            Selesai
+                        </span>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="output-empty" class="flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100/80 flex items-center justify-center mb-4 shadow-sm">
+                            <i data-lucide="bot" class="w-8 h-8 text-indigo-400"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-700">Menunggu Input Anda</h3>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">
+                            Upload gambar atau masukkan deskripsi singkat di sebelah kiri, lalu klik tombol generate.
+                        </p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="output-loading" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="relative w-16 h-16 mb-5">
+                            <div class="absolute inset-0 rounded-full border-4 border-indigo-100"></div>
+                            <div class="absolute inset-0 rounded-full border-4 border-indigo-600 border-t-transparent animate-spin"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-6 h-6 text-indigo-600 animate-pulse"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-800">Sedang Meracik Prompt...</h3>
+                        <p class="text-xs text-slate-500 mt-1">AI sedang menganalisis detail visual, pencahayaan, dan komposisi.</p>
+                    </div>
+
+                    <!-- Result State -->
+                    <div id="output-result" class="hidden flex-1 flex flex-col space-y-5">
+                        <!-- Prompt Bahasa Inggris (Main AI Prompt) -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
+                                    <i data-lucide="globe" class="w-3.5 h-3.5"></i> Prompt Lengkap (English - Siap Pakai)
+                                </span>
+                                <button onclick="copyText('result-en', this)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200 transition-all flex items-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
+                            <div id="result-en" class="p-4 rounded-2xl bg-slate-50 border border-indigo-100 text-sm text-slate-800 leading-relaxed font-mono select-all whitespace-pre-wrap shadow-inner"></div>
+                        </div>
+
+                        <!-- Terjemahan / Penjelasan Bahasa Indonesia -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-purple-600 flex items-center gap-1.5">
+                                    <i data-lucide="languages" class="w-3.5 h-3.5"></i> Penjelasan & Terjemahan (Indonesia)
+                                </span>
+                                <button onclick="copyText('result-id', this)" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
+                            <div id="result-id" class="p-4 rounded-2xl bg-white/80 border border-slate-200/80 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap"></div>
+                        </div>
+
+                        <!-- Negative Prompt / Tips -->
+                        <div id="negative-container" class="space-y-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-500"></i> Negative Prompt (Opsional)
+                            </span>
+                            <div id="result-neg" class="p-3 rounded-xl bg-amber-50/50 border border-amber-200/60 text-xs text-slate-600 font-mono select-all"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-2xl backdrop-blur-md text-sm font-medium text-white">
+            <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-msg">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-slate-200/60 mt-auto">
+        <p>© 2026 Reverse Prompt Generator • <span class="text-slate-700 font-semibold">Ide Mei Mendrofa</span></p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // State Variables
+        let activeTab = 'image'; // 'image' or 'text'
+        let uploadedImageBase64 = null;
+        let uploadedImageMime = 'image/png';
+        const apiKey = ""; // Canvas provides the API key automatically
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            activeTab = tab;
+            const tabImage = document.getElementById('tab-image');
+            const tabText = document.getElementById('tab-text');
+            const panelImage = document.getElementById('panel-image');
+            const panelText = document.getElementById('panel-text');
+            const btnText = document.getElementById('btn-generate-text');
+
+            if (tab === 'image') {
+                tabImage.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-md shadow-indigo-500/25";
+                tabText.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-500 hover:text-slate-900";
+                panelImage.classList.remove('hidden');
+                panelText.classList.add('hidden');
+                btnText.textContent = "Ekstrak Prompt dari Gambar";
+            } else {
+                tabText.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-md shadow-purple-500/25";
+                tabImage.className = "flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-500 hover:text-slate-900";
+                panelText.classList.remove('hidden');
+                panelImage.classList.add('hidden');
+                btnText.textContent = "Kembangkan Menjadi Prompt Lengkap";
+            }
+        }
+
+        // Quick Example Filler
+        function setExample(text) {
+            document.getElementById('short-desc').value = text;
+            showToast('Contoh teks diterapkan', 'info');
+        }
+
+        // Drag and Drop Handling
+        const dropZone = document.getElementById('drop-zone');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            }, false);
+        });
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.add('border-indigo-500', 'bg-indigo-50');
+            }, false);
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('border-indigo-500', 'bg-indigo-50');
+            }, false);
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10');
+            }, false);
+        });
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files && files[0]) {
+                processImageFile(files[0]);
+            }
+        });
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                processImageFile(file);
+            }
+        }
+
+        function processImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Harap pilih file gambar (PNG/JPG/WEBP)', 'error');
+                return;
+            }
+            uploadedImageMime = file.type;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fullDataUrl = e.target.result;
+                // Extract raw base64 string without data:image/...;base64, prefix
+                uploadedImageBase64 = fullDataUrl.split(',')[1];
+                
+                document.getElementById('image-preview').src = fullDataUrl;
+                document.getElementById('image-preview').classList.remove('hidden');
+                document.getElementById('upload-placeholder').classList.add('hidden');
+                document.getElementById('btn-clear-img').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage() {
+            uploadedImageBase64 = null;
+            document.getElementById('image-input').value = '';
+            document.getElementById('image-preview').src = '';
+            document.getElementById('image-preview').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('btn-clear-img').classList.add('hidden');
+        }
+
+        // Exponential Backoff Fetch Helper
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status !== 429 && response.status < 500) {
+                        throw new Error(`HTTP Error: ${response.status}`);
+                    }
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                }
+                const delay = Math.pow(2, i) * 1000;
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+
+        // Main Generate Function
+        async function generatePrompt() {
+            const targetModel = document.getElementById('target-model').value;
+            const stylePreset = document.getElementById('style-preset').value;
+            const btn = document.getElementById('btn-generate');
+
+            // Validation
+            if (activeTab === 'image' && !uploadedImageBase64) {
+                showToast('Silakan upload gambar terlebih dahulu', 'error');
+                return;
+            }
+            const shortDesc = document.getElementById('short-desc').value.trim();
+            if (activeTab === 'text' && !shortDesc) {
+                showToast('Silakan masukkan deskripsi singkat Anda', 'error');
+                return;
+            }
+
+            // UI Loading State
+            btn.disabled = true;
+            document.getElementById('output-empty').classList.add('hidden');
+            document.getElementById('output-result').classList.add('hidden');
+            document.getElementById('status-badge').classList.add('hidden');
+            document.getElementById('output-loading').classList.remove('hidden');
+
+            try {
+                const systemInstruction = `Anda adalah seorang ahli Prompt Engineer profesional.
+Tugas Anda adalah menghasilkan prompt AI image generator berkualitas tinggi dalam format JSON yang terstruktur.
+Target Model: ${targetModel}.
+Gaya / Nuansa yang diminta: ${stylePreset}.
+
+Aturan Output:
+- "englishPrompt": Prompt lengkap dalam bahasa Inggris yang sangat detail (mencakup subjek, pose/ekspresi, lingkungan, pencahayaan, sudut kamera, komposisi, gaya seni, dan parameter khusus model jika relevan seperti --v 6.0 untuk Midjourney).
+- "indonesianExplanation": Penjelasan atau terjemahan bahasa Indonesia yang rapi mengenai elemen-elemen utama prompt tersebut agar mudah dipahami pengguna.
+- "negativePrompt": Daftar kata kunci yang harus dihindari (misalnya: blurry, low quality, distorted, watermark, dll).`;
+
+                let userParts = [];
+                if (activeTab === 'image') {
+                    const contextNote = document.getElementById('image-context').value.trim();
+                    userParts = [
+                        { text: `Analisis gambar ini secara mendalam dan buatkan reverse prompt yang sangat akurat untuk menciptakan ulang gambar dengan kualitas dan gaya serupa. ${contextNote ? 'Catatan tambahan pengguna: ' + contextNote : ''}` },
+                        {
+                            inlineData: {
+                                mimeType: uploadedImageMime,
+                                data: uploadedImageBase64
+                            }
+                        }
+                    ];
+                } else {
+                    userParts = [
+                        { text: `Kembangkan deskripsi singkat berikut menjadi sebuah prompt gambar AI yang sangat lengkap, kreatif, dan profesional: "${shortDesc}"` }
+                    ];
+                }
+
+                const payload = {
+                    contents: [{ role: "user", parts: userParts }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                "englishPrompt": { "type": "STRING" },
+                                "indonesianExplanation": { "type": "STRING" },
+                                "negativePrompt": { "type": "STRING" }
+                            },
+                            "required": ["englishPrompt", "indonesianExplanation", "negativePrompt"]
+                        }
+                    }
+                };
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (!rawText) throw new Error("Respons AI tidak valid.");
+                
+                const data = JSON.parse(rawText);
+
+                // Display Result
+                document.getElementById('result-en').textContent = data.englishPrompt;
+                document.getElementById('result-id').textContent = data.indonesianExplanation;
+                document.getElementById('result-neg').textContent = data.negativePrompt;
+
+                document.getElementById('output-loading').classList.add('hidden');
+                document.getElementById('output-result').classList.remove('hidden');
+                document.getElementById('status-badge').classList.remove('hidden');
+                showToast('Prompt berhasil dibuat!', 'success');
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById('output-loading').classList.add('hidden');
+                document.getElementById('output-empty').classList.remove('hidden');
+                showToast('Terjadi kesalahan saat memproses prompt. Silakan coba lagi.', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // Copy to Clipboard (using execCommand for iFrame compatibility)
+        function copyText(elementId, buttonEl) {
+            const text = document.getElementById(elementId).textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Berhasil disalin ke clipboard!', 'success');
+                const originalHtml = buttonEl.innerHTML;
+                buttonEl.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Tersalin</span>`;
+                lucide.createIcons();
+                setTimeout(() => {
+                    buttonEl.innerHTML = originalHtml;
+                    lucide.createIcons();
+                }, 2000);
+            } catch (err) {
+                showToast('Gagal menyalin teks', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            if (type === 'error') {
+                toastIcon.setAttribute('data-lucide', 'alert-circle');
+                toastIcon.className = 'w-4 h-4 text-rose-400';
+            } else if (type === 'info') {
+                toastIcon.setAttribute('data-lucide', 'info');
+                toastIcon.className = 'w-4 h-4 text-indigo-400';
+            } else {
+                toastIcon.setAttribute('data-lucide', 'check-circle-2');
+                toastIcon.className = 'w-4 h-4 text-emerald-400';
+            }
+            lucide.createIcons();
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
